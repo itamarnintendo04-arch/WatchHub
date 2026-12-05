@@ -1,8 +1,8 @@
 // Minimal service worker: caches the app shell so the PWA opens offline.
 // Addon / TMDB requests always go to the network.
-const CACHE = 'watchhub-shell-v1';
+const CACHE = 'watchhub-shell-v2';
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './icon.svg', './manifest.webmanifest'])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './icon.svg', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'])));
   self.skipWaiting();
 });
 self.addEventListener('activate', (e) => {

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useT } from '../i18n';
+import { promptInstall, useCanInstall } from '../lib/pwa';
+import { RELEASES_URL, isElectron, isIOS, isNative, isStandalone } from '../lib/platform';
 import { settingsStore, useSettings, type UiLanguage } from '../store/settings';
 
 const SUB_LANGS = [
@@ -18,6 +20,8 @@ export default function Settings() {
   const [key, setKey] = useState(s.tmdbApiKey);
   const [server, setServer] = useState(s.streamingServerUrl);
   const [saved, setSaved] = useState(false);
+  const canInstall = useCanInstall();
+  const inApp = isNative() || isElectron() || isStandalone();
 
   const save = () => {
     settingsStore.set({ ...settingsStore.get(), tmdbApiKey: key.trim(), streamingServerUrl: server.trim() });
@@ -74,6 +78,22 @@ export default function Settings() {
       <button className="btn" onClick={save}>
         {saved ? `✓ ${t('saved')}` : t('save')}
       </button>
+
+      <h2>{t('installApp')}</h2>
+      <div className="install-box">
+        {inApp ? (
+          <span>{t('installedAsApp')}</span>
+        ) : canInstall ? (
+          <button className="btn" onClick={promptInstall}>
+            ⤓ {t('installPwa')}
+          </button>
+        ) : isIOS() ? (
+          <span>{t('installIosHint')}</span>
+        ) : null}
+        <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+          {t('downloadApps')} ↗
+        </a>
+      </div>
 
       <h2>{t('about')}</h2>
       <p className="muted">{t('aboutText')}</p>

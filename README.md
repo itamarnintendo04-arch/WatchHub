@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo-wordmark.svg" alt="WatchHub" width="420"></p>
+
 # WatchHub
 
 מרכז מדיה לסרטים וסדרות בסגנון Stremio: קטלוג **TMDB** מובנה, ומערכת **תוספים תואמת Stremio** –
@@ -13,7 +15,8 @@
 | גלה | סינון לפי סוג, קטלוג וז׳אנר, עם טעינת עוד (pagination) |
 | חיפוש | חיפוש מקביל בכל הקטלוגים שתומכים ב-`search` |
 | דף פריט | מידע, טריילר, עונות ופרקים, ומקורות צפייה מכל תוספי ה-stream |
-| נגן | וידאו ישיר, HLS (`.m3u8`), YouTube, טורנטים דרך שרת סטרימינג, כתוביות מתוספים (SRT→VTT אוטומטי) ושמירת מיקום |
+| נגן | פקדים משלו: **כפתור רצועת שמע**, **כפתור כתוביות** (מהתוספים – טקסט לבן עם צל שחור קטן ובלי רקע, השהיה וגודל), וידאו ישיר, HLS, YouTube, טורנטים דרך שרת סטרימינג, שמירת מיקום |
+| חשבון | התחברות עם **Google** או **אימייל וסיסמה** (Supabase), איפוס סיסמה, וסנכרון ספרייה/תוספים/הגדרות/המשך צפייה בין מכשירים |
 | תוספים | התקנה בקישור (`https://` או `stremio://`), הפעלה/כיבוי, סדר עדיפויות, הגדרה (`/configure`), הסרה |
 | ספרייה | פריטים שמורים |
 | הגדרות | מפתח TMDB, שפה (עברית/אנגלית, RTL), שרת סטרימינג, שפת כתוביות מועדפת |
@@ -81,6 +84,65 @@ npm start            # הרצה
 npm run dist         # התקנה: NSIS (Windows), DMG (macOS), AppImage/deb (Linux) → desktop/release/
 ```
 
+## חשבונות וסנכרון (Supabase)
+
+1. צור פרויקט ב-Supabase והרץ את `supabase/migrations/20261205000000_user_data.sql` (SQL Editor, או `supabase db push`).
+2. **Authentication → URL Configuration**: Site URL = כתובת האתר, ו-Redirect URLs:
+   `https://itamarnintendo04-arch.github.io/WatchHub/`, `http://localhost:5173/`, `watchhub://login-callback`
+3. **Google**: ב-Google Cloud Console צור OAuth Client (Web) עם Redirect URI
+   `https://<project-ref>.supabase.co/auth/v1/callback`, והדבק Client ID/Secret ב-Supabase → Authentication → Providers → Google.
+4. **SMTP**: Authentication → Emails → SMTP Settings (למשל Resend / Brevo / Gmail App Password).
+   תבניות מייל בעברית נמצאות ב-`supabase/templates/`. אפשר להחיל הכל בפקודה אחת – ראה `supabase/config.toml`:
+   ```bash
+   supabase link --project-ref <ref>
+   SMTP_PASSWORD=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... supabase config push
+   ```
+5. הגדר `VITE_SUPABASE_URL` ו-`VITE_SUPABASE_ANON_KEY` (ב-`.env.local` לפיתוח, וכ-Variables ב-GitHub לבנייה).
+
+בלי Supabase האפליקציה עובדת רגיל, רק בלי חשבונות.
+
+## GitHub Actions – בנייה אוטומטית לכל הפלטפורמות
+
+`.github/workflows/build.yml` בונה בכל push:
+
+| פלטפורמה | קובץ | חתימה |
+|---|---|---|
+| אתר / PWA | נפרס ל-GitHub Pages | – |
+| Android + Android TV | `WatchHub-android.apk` | keystore מה-Secrets, אחרת debug |
+| iOS | `WatchHub-ios-unsigned.ipa` + `WatchHub-ios.ipa` | התעודה שלך (Flarestore וכו׳) מה-Secrets |
+| Windows / macOS / Linux | `.exe` / `.dmg` / `.AppImage` `.deb` | אופציונלי |
+
+**Release** עם כל הקבצים: Actions → Build & Release → Run workflow → `v0.2.0`, או `git tag v0.2.0 && git push --tags`.
+מהאפליקציה: הגדרות → "הורדת אפליקציות".
+
+### Secrets / Variables
+Settings → Secrets and variables → Actions:
+
+| שם | סוג | מה |
+|---|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Variable | חשבונות |
+| `VITE_TMDB_API_KEY` | Variable | מפתח TMDB ברירת מחדל (גלוי למשתמשים) |
+| `IOS_P12_BASE64`, `IOS_P12_PASSWORD`, `IOS_PROVISION_BASE64` | Secret | תעודת iOS: `base64 -i cert.p12` ו-`base64 -i profile.mobileprovision` |
+| `IOS_BUNDLE_ID` | Variable | אם הפרופיל לא wildcard – ה-Bundle ID שלו (נקבע אוטומטית מהפרופיל) |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Secret | חתימת APK קבועה (מאפשרת עדכונים בלי הסרה) |
+| `WIN_CSC_LINK`, `WIN_CSC_KEY_PASSWORD` | Secret | חתימת קוד ל-Windows |
+
+יצירת keystore ל-Android (פעם אחת):
+```bash
+keytool -genkeypair -v -keystore watchhub.keystore -alias watchhub -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 watchhub.keystore   # → ANDROID_KEYSTORE_BASE64
+```
+
+### התקנה באייפון
+- **עם תעודה (Flarestore):** הורד `WatchHub-ios.ipa` (נחתם ב-CI אם הגדרת את ה-Secrets) והתקן, או העלה את `WatchHub-ios-unsigned.ipa` לשירות החתימה של Flarestore.
+- **בלי תעודה – PWA:** פתח את האתר ב-Safari ← שיתוף ← "הוסף למסך הבית". זה נפתח כאפליקציה במסך מלא עם אייקון.
+
+## לוגו
+מקור הלוגו ב-`assets/` (וקטור). כל האייקונים (PWA, Android, Android TV, iOS, Desktop, ספלאש) נוצרים ממנו:
+```bash
+node scripts/generate-icons.cjs
+```
+
 ## מבנה הקוד
 
 ```
@@ -90,6 +152,10 @@ src/addons/tmdb.ts       תוסף TMDB מובנה
 src/addons/registry.ts   ניהול תוספים מותקנים + איסוף קטלוגים/מידע/מקורות/כתוביות
 src/pages/*              המסכים
 src/utils/spatialNav.ts  ניווט בשלט
+src/utils/subtitles.ts   קריאת SRT/VTT (כולל עברית Windows-1255)
+src/lib/auth.ts, sync.ts חשבונות וסנכרון (Supabase)
+supabase/                מיגרציה, תבניות מייל, config.toml
+.github/workflows/       בנייה ו-Release לכל הפלטפורמות
 android/                 אפליקציית Android / Android TV
 desktop/                 אפליקציית Electron
 ```

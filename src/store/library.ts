@@ -4,6 +4,8 @@ import type { MetaPreview } from '../addons/types';
 export interface LibraryItem {
   meta: MetaPreview;
   addedAt: number;
+  /** last local change – used to merge with other devices */
+  updatedAt?: number;
   inLibrary: boolean;
   /** continue-watching state */
   progress?: {
@@ -36,7 +38,12 @@ export function toggleLibrary(meta: MetaPreview) {
     const cur = lib[meta.id];
     return {
       ...lib,
-      [meta.id]: { ...(cur ?? { addedAt: Date.now() }), meta: pick(meta), inLibrary: !cur?.inLibrary },
+      [meta.id]: {
+        ...(cur ?? { addedAt: Date.now() }),
+        meta: pick(meta),
+        inLibrary: !cur?.inLibrary,
+        updatedAt: Date.now(),
+      },
     };
   });
 }
@@ -51,6 +58,7 @@ export function saveProgress(meta: MetaPreview, videoId: string, time: number, d
         addedAt: cur?.addedAt ?? Date.now(),
         inLibrary: cur?.inLibrary ?? false,
         meta: pick(meta),
+        updatedAt: Date.now(),
         progress: finished ? undefined : { videoId, time, duration, updatedAt: Date.now(), label },
       },
     };
@@ -61,6 +69,6 @@ export function removeProgress(id: string) {
   libraryStore.set((lib) => {
     const cur = lib[id];
     if (!cur) return lib;
-    return { ...lib, [id]: { ...cur, progress: undefined } };
+    return { ...lib, [id]: { ...cur, progress: undefined, updatedAt: Date.now() } };
   });
 }

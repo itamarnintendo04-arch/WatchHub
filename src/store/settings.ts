@@ -9,6 +9,7 @@ export interface Settings {
   streamingServerUrl: string;
   /** Preferred subtitle language (ISO 639-2, as used by addons: heb, eng ...) */
   subtitleLanguage: string;
+  subtitleSize: 'small' | 'medium' | 'large';
 }
 
 export const settingsStore = createStore<Settings>('watchhub.settings', {
@@ -16,6 +17,7 @@ export const settingsStore = createStore<Settings>('watchhub.settings', {
   uiLanguage: 'he',
   streamingServerUrl: 'http://127.0.0.1:11470',
   subtitleLanguage: 'heb',
+  subtitleSize: 'medium',
 });
 
 export const useSettings = () => settingsStore.use();

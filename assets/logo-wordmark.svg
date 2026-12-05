@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+    
+    <g transform="translate(50.450000000000045 40) scale(0.4296875)">
+  <defs>
+    <linearGradient id="bgw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6C4BFF"/>
+      <stop offset="0.55" stop-color="#B04CFF"/>
+      <stop offset="1" stop-color="#FF4F9A"/>
+    </linearGradient>
+    <radialGradient id="gloww" cx="0.25" cy="0.15" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ringMaskw">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="256" cy="108" r="42" fill="#000"/><circle cx="384.17" cy="330" r="42" fill="#000"/><circle cx="127.83" cy="330" r="42" fill="#000"/>
+    </mask>
+  </defs><rect width="512" height="512" rx="116" fill="url(#bgw)"/><rect width="512" height="512" rx="116" fill="url(#gloww)"/>
+  <g>
+    <circle cx="256" cy="256" r="148" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="20" mask="url(#ringMaskw)"/>
+    <circle cx="256" cy="108" r="24" fill="#fff"/><circle cx="384.17" cy="330" r="24" fill="#fff"/><circle cx="127.83" cy="330" r="24" fill="#fff"/>
+    <path d="M214 186 L214 326 L336 256 Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+  </g></g>
+    <text x="332.05000000000007" y="150" dominant-baseline="central" font-family="Inter, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-weight="800" font-size="150" fill="#fff" letter-spacing="-0.5">Watch<tspan fill="#B98CFF">Hub</tspan></text>
+  </svg>

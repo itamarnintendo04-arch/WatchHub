@@ -8,6 +8,7 @@ import Detail from './pages/Detail';
 import Addons from './pages/Addons';
 import Library from './pages/Library';
 import Settings from './pages/Settings';
+import Account from './pages/Account';
 import { refreshAll } from './addons/registry';
 import { useSettings } from './store/settings';
 import { Spinner } from './components/Notice';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/library" element={<Library />} />
           <Route path="/addons" element={<Addons />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/account" element={<Account />} />
           <Route path="*" element={<Board />} />
         </Route>
       </Routes>

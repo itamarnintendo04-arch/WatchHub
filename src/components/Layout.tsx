@@ -9,6 +9,7 @@ const NAV = [
   { to: '/search', key: 'search', icon: '⌕' },
   { to: '/library', key: 'library', icon: '▤' },
   { to: '/addons', key: 'addons', icon: '⧉' },
+  { to: '/account', key: 'account', icon: '◉' },
   { to: '/settings', key: 'settings', icon: '⚙' },
 ] as const;
 
@@ -20,7 +21,7 @@ export default function Layout() {
     <div className="app">
       <nav className="sidebar">
         <div className="brand">
-          <img src="./icon.svg" alt="" />
+          <img src="./icon.svg" alt="WatchHub" />
           <span>WatchHub</span>
         </div>
         {NAV.map((n) => (

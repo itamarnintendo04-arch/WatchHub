@@ -1,0 +1,55 @@
+# Auth configuration for the hosted project. Apply with:
+#   supabase link --project-ref <ref>
+#   SMTP_PASSWORD=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... supabase config push
+#   supabase db push            # creates the user_data table (supabase/migrations)
+project_id = "watchhub"
+
+[auth]
+enabled = true
+site_url = "https://itamarnintendo04-arch.github.io/WatchHub/"
+additional_redirect_urls = [
+  "https://itamarnintendo04-arch.github.io/WatchHub/",
+  "http://localhost:5173/",
+  "watchhub://login-callback",
+]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+max_frequency = "60s"
+
+# Custom SMTP – without it Supabase only sends a few test e-mails per hour.
+[auth.email.smtp]
+enabled = true
+host = "smtp.example.com"          # e.g. smtp.resend.com / smtp.gmail.com / smtp-relay.brevo.com
+port = 587
+user = "your-smtp-user"
+pass = "env(SMTP_PASSWORD)"
+admin_email = "no-reply@example.com"
+sender_name = "WatchHub"
+
+[auth.email.template.confirmation]
+subject = "אישור ההרשמה ל-WatchHub"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "איפוס סיסמה ב-WatchHub"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.magic_link]
+subject = "קישור התחברות ל-WatchHub"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.email_change]
+subject = "אישור החלפת אימייל ב-WatchHub"
+content_path = "./supabase/templates/email_change.html"
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false

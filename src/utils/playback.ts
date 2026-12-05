@@ -53,12 +53,3 @@ export function resolveSource(stream: Stream): PlaybackSource | null {
   return null;
 }
 
-/** Converts SRT subtitles to WebVTT so <track> can load them. */
-export function srtToVtt(text: string): string {
-  if (text.trimStart().startsWith('WEBVTT')) return text;
-  const body = text
-    .replace(/\r+/g, '')
-    .replace(/^﻿/, '')
-    .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
-  return 'WEBVTT\n\n' + body;
-}
