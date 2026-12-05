@@ -1,0 +1,28 @@
+{
+  "name": "watchhub-desktop",
+  "version": "0.1.0",
+  "description": "WatchHub desktop app (Windows / macOS / Linux)",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "prepare-web": "cd .. && npm run build && rm -rf desktop/web && cp -r dist desktop/web",
+    "start": "npm run prepare-web && electron .",
+    "dist": "npm run prepare-web && electron-builder",
+    "dist:win": "npm run prepare-web && electron-builder --win",
+    "dist:mac": "npm run prepare-web && electron-builder --mac",
+    "dist:linux": "npm run prepare-web && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.watchhub.desktop",
+    "productName": "WatchHub",
+    "files": ["main.cjs", "web/**/*"],
+    "directories": { "output": "release" },
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.entertainment" },
+    "linux": { "target": ["AppImage", "deb"], "category": "Video" }
+  }
+}

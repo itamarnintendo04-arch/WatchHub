@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WatchHub</string>
+    <string name="title_activity_main">WatchHub</string>
+    <string name="package_name">org.watchhub.app</string>
+    <string name="custom_url_scheme">org.watchhub.app</string>
+</resources>
