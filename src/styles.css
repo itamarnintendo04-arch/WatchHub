@@ -259,3 +259,11 @@ input:focus, select:focus { border-color: var(--accent); outline: none; }
 .sync-syncing { background: var(--warn); animation: pulse 1s infinite; }
 .sync-error { background: var(--danger); }
 .install-box { background: var(--bg2); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+/* website page used by the apps for Google sign-in */
+.app-login { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: radial-gradient(circle at 30% 20%, #6c4bff33, transparent 50%), radial-gradient(circle at 80% 90%, #ff4f9a22, transparent 50%), var(--bg); }
+.app-login-card { width: min(420px, 100%); background: var(--bg2); border-radius: 18px; padding: 32px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 20px 60px #0008; }
+.app-login-card h1 { font-size: 1.35rem; margin: 6px 0 0; }
+.app-login-card p { margin: 0 0 8px; line-height: 1.6; }
+.app-login-card img { border-radius: 16px; }

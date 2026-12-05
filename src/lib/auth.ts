@@ -3,7 +3,7 @@ import type { User } from '@supabase/supabase-js';
 import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { supabase } from './supabase';
-import { authRedirectUrl, isElectron, isNative } from './platform';
+import { APP_CALLBACK, WEB_URL, authRedirectUrl, isElectron, isNative } from './platform';
 
 export interface AuthState {
   ready: boolean;
@@ -78,16 +78,37 @@ function need() {
 
 export async function signInWithGoogle() {
   const sb = need();
-  const external = isNative() || isElectron();
+  const app = isNative() || isElectron();
+  // Apps: the PKCE verifier stays in the app; the Google sign-in itself happens on the website
+  // (#/app-login), which then returns the user to the app via watchhub://login-callback.
   const { data, error } = await sb.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: authRedirectUrl(), skipBrowserRedirect: external },
+    options: { redirectTo: app ? APP_CALLBACK : authRedirectUrl(), skipBrowserRedirect: app },
   });
   if (error) throw error;
-  if (external && data.url) {
-    // Google blocks sign-in inside embedded web views, so use the system browser.
-    if (isNative()) await Browser.open({ url: data.url });
-    else window.open(data.url, '_blank');
+  if (app && data.url) {
+    const url = `${WEB_URL}#/app-login?next=${encodeURIComponent(data.url)}`;
+    if (isNative()) await Browser.open({ url });
+    else window.open(url, '_blank');
+  }
+}
+
+/** Only Supabase authorize URLs that return to the app are accepted by the website hand-off page. */
+export function isValidAppLoginUrl(next: string | null): next is string {
+  const base = import.meta.env.VITE_SUPABASE_URL;
+  if (!next || !base) return false;
+  try {
+    const u = new URL(next);
+    const b = new URL(base);
+    return (
+      u.origin === b.origin &&
+      u.pathname === '/auth/v1/authorize' &&
+      u.searchParams.get('provider') === 'google' &&
+      u.searchParams.get('redirect_to') === APP_CALLBACK &&
+      !!u.searchParams.get('code_challenge')
+    );
+  } catch {
+    return false;
   }
 }
 

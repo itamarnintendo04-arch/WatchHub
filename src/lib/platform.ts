@@ -16,4 +16,7 @@ export function authRedirectUrl(): string {
   return location.origin + location.pathname;
 }
 
+/** The public website – apps send Google sign-in through it. */
+export const WEB_URL = import.meta.env.VITE_WEB_URL || 'https://itamarnintendo04-arch.github.io/WatchHub/';
+
 export const RELEASES_URL = 'https://github.com/itamarnintendo04-arch/WatchHub/releases/latest';

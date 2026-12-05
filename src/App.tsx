@@ -9,6 +9,7 @@ import Addons from './pages/Addons';
 import Library from './pages/Library';
 import Settings from './pages/Settings';
 import Account from './pages/Account';
+import AppLogin from './pages/AppLogin';
 import { refreshAll } from './addons/registry';
 import { useSettings } from './store/settings';
 import { Spinner } from './components/Notice';
@@ -39,6 +40,7 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="/app-login" element={<AppLogin />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Board />} />
           <Route path="/discover/:type?" element={<Discover />} />

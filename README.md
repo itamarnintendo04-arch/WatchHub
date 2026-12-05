@@ -91,6 +91,9 @@ npm run dist         # התקנה: NSIS (Windows), DMG (macOS), AppImage/deb (Li
    `https://itamarnintendo04-arch.github.io/WatchHub/`, `http://localhost:5173/`, `watchhub://login-callback`
 3. **Google**: ב-Google Cloud Console צור OAuth Client (Web) עם Redirect URI
    `https://<project-ref>.supabase.co/auth/v1/callback`, והדבק Client ID/Secret ב-Supabase → Authentication → Providers → Google.
+   באפליקציות (Android, TV, iPhone, מחשב) ההתחברות עם Google נעשית **דרך האתר**: הכפתור פותח בדפדפן את
+   `…/WatchHub/#/app-login`, מתחברים שם, וחוזרים לאפליקציה מחוברים (`watchhub://login-callback`).
+   לכן האתר (GitHub Pages) חייב להיות פעיל. אם האתר בכתובת אחרת – הגדר Variable בשם `VITE_WEB_URL`.
 4. **SMTP**: Authentication → Emails → SMTP Settings (למשל Resend / Brevo / Gmail App Password).
    תבניות מייל בעברית נמצאות ב-`supabase/templates/`. אפשר להחיל הכל בפקודה אחת – ראה `supabase/config.toml`:
    ```bash

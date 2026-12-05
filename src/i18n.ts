@@ -123,6 +123,9 @@ const he = {
   rewind: 'אחורה 10 שניות',
   forward: 'קדימה 10 שניות',
   track: 'רצועה',
+  appLoginTitle: 'התחברות לאפליקציית WatchHub',
+  appLoginText: 'התחבר עם Google כאן באתר – בסיום תחזור אוטומטית לאפליקציה, מחובר.',
+  appLoginInvalid: 'הקישור לא תקין או שפג תוקפו. חזור לאפליקציה ולחץ שוב על "המשך עם Google".',
 };
 
 type Dict = typeof he;
@@ -250,6 +253,9 @@ const en: Dict = {
   rewind: 'Back 10 seconds',
   forward: 'Forward 10 seconds',
   track: 'Track',
+  appLoginTitle: 'Sign in to the WatchHub app',
+  appLoginText: 'Sign in with Google here on the website – you will return to the app, signed in.',
+  appLoginInvalid: 'This link is invalid or expired. Go back to the app and tap "Continue with Google" again.',
 };
 
 export type TKey = keyof Dict;
